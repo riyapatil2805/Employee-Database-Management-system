@@ -1,0 +1,51 @@
+#include <stdio.h>
+struct employ{ 
+                char Name[20];
+                char Position[20];
+                int  ID;
+                float salary;
+            };
+int main()
+{
+    struct employ e1[3];
+    for(int i=0;i<3;i++)
+    {
+        printf("Enter Employee's Name:");
+        scanf("%s",&e1[i].Name);
+        printf("\n");
+        printf("Enter Employee's Position:");
+        scanf("%s",&e1[i].Position);
+        printf("\n");
+        printf("Enter Employee's ID:");
+        scanf("%d",&e1[i].ID);
+        printf("\n");
+        printf("Enter Employee's salary:");
+        scanf("%f",&e1[i].salary);
+        printf("\n");
+        printf("-----------------------------");
+        printf("\n\n");
+    }
+ for (int i = 0; i < 3 - 1; i++) 
+ {
+        for (int j = 0; j < 3 - i - 1; j++) 
+{
+           	 if (e1[j].salary > e1[j + 1].salary) 
+{
+                		struct employ temp = e1[j];
+                		e1[j] = e1[j + 1];
+                		e1[j + 1] = temp;
+                   }
+        }
+}
+
+printf("===== Employees Sorted by Salary (Ascending) =====\n");
+    for (int i = 0; i < 3; i++)
+    {
+        printf("Name: %s\n", e1[i].Name);
+        printf("Position: %s\n", e1[i].Position);
+        printf("ID: %d\n", e1[i].ID);
+        printf("Salary: %.2f\n", e1[i].salary);
+        printf("-----------------------------\n");
+    }
+return 0;
+}
